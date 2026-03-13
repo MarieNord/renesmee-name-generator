@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Do We Call The Baby??</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap');
+
+    :root {
+      --blood: #8b0000;
+      --deep: #1a0a0a;
+      --dark: #2a0f0f;
+      --mist: #c9a96e;
+      --pale: #f0e6d3;
+      --fog: #d4c5b0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--deep);
+      color: var(--pale);
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* ── Misty forest background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(139,0,0,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(60,0,0,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.4) 0%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 700px;
+      padding: 40px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--mist);
+      opacity: 0.8;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 8vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--pale);
+      text-shadow: 0 0 40px rgba(139,0,0,0.6), 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    h1 span {
+      color: var(--blood);
+      text-shadow: 0 0 20px rgba(139,0,0,0.9);
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--fog);
+      line-height: 1.6;
+      max-width: 480px;
+      text-align: center;
+      font-weight: 300;
+    }
+
+    .subtitle em {
+      color: var(--mist);
+      font-style: normal;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--blood), transparent);
+    }
+
+    /* ── Name display card ── */
+    .name-card {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(42,15,15,0.9) 0%, rgba(26,10,10,0.95) 100%);
+      border: 1px solid rgba(139,0,0,0.35);
+      border-radius: 12px;
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow:
+        0 0 60px rgba(139,0,0,0.08),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .name-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--mist);
+      opacity: 0.7;
+    }
+
+    #name-display {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 10vw, 4.5rem);
+      font-weight: 700;
+      color: var(--pale);
+      text-shadow: 0 0 30px rgba(201,169,110,0.3);
+      letter-spacing: 0.04em;
+      min-height: 1.2em;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    #name-display.flash {
+      opacity: 0;
+      transform: scale(0.92) translateY(-6px);
+    }
+
+    .name-tagline {
+      font-size: 0.85rem;
+      color: var(--fog);
+      opacity: 0.6;
+      font-style: italic;
+      min-height: 1.2em;
+    }
+
+    /* ── Button ── */
+    .btn-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    #generate-btn {
+      background: linear-gradient(135deg, var(--blood) 0%, #6b0000 100%);
+      color: var(--pale);
+      border: none;
+      border-radius: 8px;
+      padding: 18px 56px;
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 24px rgba(139,0,0,0.4);
+      text-transform: uppercase;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    #generate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 36px rgba(139,0,0,0.55);
+      background: linear-gradient(135deg, #a30000 0%, #8b0000 100%);
+    }
+
+    #generate-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 12px rgba(139,0,0,0.4);
+    }
+
+    .btn-hint {
+      font-size: 0.75rem;
+      color: var(--fog);
+      opacity: 0.45;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Counter ── */
+    .counter {
+      font-size: 0.78rem;
+      color: var(--fog);
+      opacity: 0.5;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Name pool grid ── */
+    .pool-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pool-section summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details {
+      width: 100%;
+      border: 1px solid rgba(139,0,0,0.2);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 14px 20px;
+      cursor: pointer;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--fog);
+      opacity: 0.6;
+      background: rgba(42,15,15,0.5);
+      user-select: none;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: opacity 0.2s;
+    }
+
+    summary:hover { opacity: 0.9; }
+    summary::after { content: '▾'; font-size: 0.75rem; }
+    details[open] summary::after { content: '▴'; }
+
+    .name-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 20px;
+      background: rgba(26,10,10,0.6);
+    }
+
+    .name-pill {
+      background: rgba(139,0,0,0.15);
+      border: 1px solid rgba(139,0,0,0.25);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+      color: var(--fog);
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+      user-select: none;
+    }
+
+    .name-pill:hover {
+      background: rgba(139,0,0,0.4);
+      color: var(--pale);
+      transform: scale(1.05);
+    }
+
+    .name-pill.active {
+      background: rgba(139,0,0,0.6);
+      border-color: var(--blood);
+      color: var(--pale);
+    }
+
+    /* ── Hero image ── */
+    .hero-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      border: 1px solid rgba(139,0,0,0.3);
+      box-shadow:
+        0 0 0 4px rgba(26,10,10,0.8),
+        0 0 60px rgba(139,0,0,0.25),
+        0 8px 40px rgba(0,0,0,0.6);
+      display: block;
+    }
+
+    /* ── Chuckesmee image ── */
+    .chuckesmee-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chuckesmee-img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 2px solid rgba(139,0,0,0.5);
+      box-shadow:
+        0 0 0 4px rgba(26,10,10,0.8),
+        0 0 40px rgba(139,0,0,0.3),
+        0 0 80px rgba(139,0,0,0.1);
+      filter: sepia(0.15) contrast(1.05);
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .chuckesmee-img:hover {
+      filter: sepia(0.3) contrast(1.1) brightness(0.9);
+      transform: scale(1.03);
+    }
+
+    .chuckesmee-caption {
+      font-size: 0.72rem;
+      color: var(--fog);
+      opacity: 0.4;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-style: italic;
+    }
+
+    /* ── Footer ── */
+    footer {
+      font-size: 0.72rem;
+      color: var(--fog);
+      opacity: 0.35;
+      text-align: center;
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+
+    /* ── Keyframes ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .container > * {
+      animation: fadeUp 0.6s ease both;
+    }
+    .container > *:nth-child(1) { animation-delay: 0.05s; }
+    .container > *:nth-child(2) { animation-delay: 0.12s; }
+    .container > *:nth-child(3) { animation-delay: 0.19s; }
+    .container > *:nth-child(4) { animation-delay: 0.26s; }
+    .container > *:nth-child(5) { animation-delay: 0.33s; }
+    .container > *:nth-child(6) { animation-delay: 0.4s; }
+    .container > *:nth-child(7) { animation-delay: 0.47s; }
+
+    /* ── Copy toast ── */
+    #toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(42,15,15,0.95);
+      border: 1px solid rgba(139,0,0,0.4);
+      color: var(--pale);
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+      z-index: 999;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Hero image -->
+  <div class="hero-wrap">
+    <img
+      class="hero-img"
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRskwJKztPqjUrPZBviUjOM_3XDafcN9Vh6wJxF-xE&s=0"
+      alt="Renesmee CGI baby from Twilight Breaking Dawn — a meme from the fan community"
+    />
+  </div>
+
+  <!-- Header -->
+  <header>
+    <p class="eyebrow">An Emergency Public Service · Twilight Fan Community</p>
+    <h1>What Do We<br>Call <span>The Baby??</span></h1>
+    <div class="divider"></div>
+    <p class="subtitle">
+      The original name is <em>not allowed here</em>. We don't say it. We won't say it.<br>
+      Stephenie Meyer committed a crime against naming and we are the resistance.<br>
+      All replacements must begin with <em>R</em>. This is non-negotiable.
+    </p>
+  </header>
+
+  <!-- Name Card -->
+  <div class="name-card">
+    <p class="name-label">The baby's name is officially, legally, forever:</p>
+    <div id="name-display">?</div>
+    <p class="name-tagline" id="tagline"></p>
+  </div>
+
+  <!-- Button -->
+  <div class="btn-wrap">
+    <button id="generate-btn" onclick="generate()">Give Her a New Name</button>
+    <p class="btn-hint">Click the name to copy it &nbsp;·&nbsp; Press Space to keep going &nbsp;·&nbsp; She deserves this</p>
+  </div>
+
+  <!-- Counter -->
+  <p class="counter" id="counter"></p>
+
+  <!-- Chuckesmee -->
+  <div class="chuckesmee-wrap">
+    <img
+      class="chuckesmee-img"
+      src="https://startefacts.com/k2/news/610/upload/editor/Chuckesmee-from-Twilight-010%20(1)-vert.jpg"
+      alt="Chuckesmee — the animatronic Renesmee doll from Twilight: Breaking Dawn, deemed too terrifying to use in the actual film"
+    />
+    <p class="chuckesmee-caption">Chuckesmee &nbsp;·&nbsp; too disturbing even for twilight &nbsp;·&nbsp; currently melting in forks, WA</p>
+  </div>
+
+  <!-- Name pool -->
+  <div class="pool-section">
+    <details>
+      <summary><span>Browse all <span id="pool-count"></span> names</span></summary>
+      <div class="name-grid" id="name-grid"></div>
+    </details>
+  </div>
+
+  <footer>
+    No vampires were harmed in the making of this generator. The same cannot be said for our sanity.<br>
+    Chuckesmee image via <a href="https://startefacts.com/news/this-twilight-prop-is-as-famous-as-the-film-s-cast-despite-not-even-appearing-in-it_a115" target="_blank" style="color:inherit;opacity:0.6;">Startefacts</a>.
+    She is reportedly still melting. Slowly.
+  </footer>
+
+</div>
+
+<div id="toast">Copied!</div>
+
+<script>
+  const NAMES = [
+    // ── Food & Drink ──
+    ["Ravioli",         "A classic. Warm, comforting, Italian."],
+    ["Ramen",           "Instant. Much like the whole book."],
+    ["Radish",          "A root vegetable. Has layers."],
+    ["Raspberry",       "Sweet, a little tart, deeply misunderstood."],
+    ["Ricotta",         "Soft, creamy, definitely not a vampire."],
+    ["Rhubarb",         "Technically a vegetable pretending to be a fruit."],
+    ["Relish",          "It has a lot of flavour for something so small."],
+    ["Rutabaga",        "A name worthy of a supernatural infant."],
+    ["Rotisserie",      "She does spin things around, to be fair."],
+    ["Romaine",         "A dignified lettuce for a dignified child."],
+    ["Risotto",         "Requires patience. Much like reading the saga."],
+    ["Roquefort",       "Aged, sophisticated, smells unusual."],
+    ["Raisin",          "Small, wrinkly, somehow central to everything."],
+    ["Riceroni",        "The San Francisco treat. No reason."],
+    ["Rugalach",        "Flaky, sweet, kind of a handful."],
+    ["Rugelach",        "Alternate spelling, equally valid."],
+    ["Ranch",           "As in the dressing. Bold choice."],
+    ["Rarebit",         "Welsh cheese sauce. Extremely niche."],
+    ["Rigatoni",        "Strong, tubular, inexplicable."],
+    ["Rocket",          "The peppery salad leaf. Also a vibe."],
+
+    // ── Historical / Cultural Figures ──
+    ["Rasputin",        "Impossible to kill. Coincidence? No."],
+    ["Rembrandt",       "She is, admittedly, a work of art."],
+    ["Rapunzel",        "Hair probably grows fast when you're half-vampire."],
+    ["Rumplestiltskin", "Nobody can say her name right anyway."],
+    ["Robocop",         "Half human, half something else. Sounds familiar."],
+    ["Robespierre",     "Intense. Revolutionary. Bad ending."],
+    ["Richelieu",       "A cardinal who manipulated everyone around him."],
+    ["Rhodesia",        "A former nation. A lot to unpack."],
+    ["Ramses",          "Ancient. Powerful. Slightly cursed."],
+
+    // ── Nature & Animals ──
+    ["Raccoon",         "Nocturnal, resourceful, surprisingly charming."],
+    ["Rhinoceros",      "Thick-skinned, which she'll need."],
+    ["Roadrunner",      "Extremely fast. Beep beep."],
+    ["Roly-Poly",       "The little bug that curls up. Iconic."],
+    ["Rattlesnake",     "Gives warning before striking, unlike canon."],
+    ["Raven",           "Poetic. Gothic. Not in this story but should be."],
+    ["Riptide",         "A force of nature dressed as a baby."],
+    ["Redwood",         "Tall, ancient, impossible to wrap your arms around."],
+    ["Reef",            "Lives underwater energy. Grows rapidly."],
+
+    // ── Household Objects ──
+    ["Radiator",        "Warm. Occasionally hisses. Unexpectedly central."],
+    ["Refrigerator",    "Cold exterior, things live inside it."],
+    ["Rotunda",         "A large round architectural feature."],
+    ["Recliner",        "Comfortable. Nobody asked for it. Now it's here."],
+    ["Rolodex",         "Old-fashioned, nobody uses it, somehow still here."],
+
+    // ── Abstract / Misc ──
+    ["Renaissance",     "A rebirth. Heavy-handed but accurate."],
+    ["Rendezvous",      "A meeting that probably shouldn't have happened."],
+    ["Revolution",      "Causes change whether you want it or not."],
+    ["Rigmarole",       "A long, unnecessarily complicated process."],
+    ["Roundabout",      "You go in circles and end up back where you started."],
+    ["Ruckus",          "She caused one. She will cause more."],
+    ["Rumpus",          "Where the wild things are."],
+    ["Riddle",          "Nobody fully understands what's happening."],
+    ["Rhetoric",        "Sounds convincing. Collapses under scrutiny."],
+    ["Renouncement",    "The formal act of giving something up. Edward didn't."],
+    ["Repertoire",      "She contains multitudes. Literally."],
+    ["Residue",         "What's left behind after something unusual happens."],
+    ["Repercussion",    "The consequence no one thought about."],
+    ["Recursion",       "A concept that loops back on itself indefinitely."],
+    ["Rendition",       "A version of something that already existed."],
+    ["Remedy",          "Presented as the solution to a problem she caused."],
+    ["Resonance",       "Lingers in the room after everyone has left."],
+    ["Ruse",            "A deception that somehow became real."],
+    ["Riot",            "Small. Chaotic. Unavoidable."],
+    ["Rubric",          "Nobody's grading this but it needs one."],
+    ["Riff",            "An improvised variation on a known theme."],
+    ["Radius",          "The distance from the centre to the edge of chaos."],
+    ["Rebuke",          "What the entire plot deserved."],
+
+    // ── Pure Chaos ──
+    ["Rottweiler",      "A large, powerful dog. She is sort of large and powerful."],
+    ["Rutherford",      "An element. Specifically, the one named after Ernest."],
+    ["Rumpelstiltskin", "She too requires you to guess her name."],
+    ["Robotics",        "The study of machines. She is part machine? Sort of?"],
+    ["Rancor",          "The big monster from Star Wars. A compliment."],
+    ["Rhombus",         "A shape that shouldn't work but does."],
+    ["Rampage",         "What the werewolf did to everyone's plans."],
+    ["Runabout",        "A small vehicle that goes everywhere uninvited."],
+  ];
+
+  let history = [];
+  let current = null;
+
+  const display = document.getElementById('name-display');
+  const tagline = document.getElementById('tagline');
+  const counter = document.getElementById('counter');
+  const grid    = document.getElementById('name-grid');
+  const poolCount = document.getElementById('pool-count');
+
+  // Build name grid
+  poolCount.textContent = NAMES.length;
+  NAMES.forEach(([name, tip], i) => {
+    const pill = document.createElement('span');
+    pill.className = 'name-pill';
+    pill.textContent = name;
+    pill.title = tip;
+    pill.dataset.index = i;
+    pill.addEventListener('click', () => showName(i));
+    grid.appendChild(pill);
+  });
+
+  function showName(index) {
+    // Flash animation
+    display.classList.add('flash');
+    setTimeout(() => {
+      display.classList.remove('flash');
+      display.textContent = NAMES[index][0];
+      tagline.textContent = NAMES[index][1];
+
+      // Update active pill
+      document.querySelectorAll('.name-pill').forEach(p => p.classList.remove('active'));
+      const activePill = grid.querySelector(`[data-index="${index}"]`);
+      if (activePill) activePill.classList.add('active');
+
+      current = index;
+      updateCounter();
+    }, 150);
+  }
+
+  function generate() {
+    // Avoid immediate repeats; cycle through all before repeating
+    if (history.length >= NAMES.length) history = [];
+    const remaining = NAMES.map((_, i) => i).filter(i => !history.includes(i));
+    const pick = remaining[Math.floor(Math.random() * remaining.length)];
+    history.push(pick);
+    showName(pick);
+  }
+
+  const counterPhrases = [
+    n => `${n} names assigned. She has never looked better.`,
+    n => `${n} of ${NAMES.length} names bestowed upon the creature.`,
+    n => `You've renamed her ${n} times. This is healing.`,
+    n => `${n} down. Stephenie Meyer remains unaware.`,
+    n => `${n} names and counting. Jacob approves of none of them.`,
+  ];
+  let phraseIndex = 0;
+
+  function updateCounter() {
+    const fn = counterPhrases[phraseIndex % counterPhrases.length];
+    counter.textContent = fn(history.length);
+    phraseIndex++;
+  }
+
+  // Copy on click
+  display.style.cursor = 'pointer';
+  display.addEventListener('click', () => {
+    if (!display.textContent || display.textContent === '?') return;
+    navigator.clipboard.writeText(display.textContent).then(() => showToast());
+  });
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  // Spacebar shortcut
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' && e.target === document.body) {
+      e.preventDefault();
+      generate();
+    }
+  });
+
+  // Initial load
+  generate();
+</script>
+</body>
+</html>
